@@ -1413,7 +1413,11 @@ const PRICING_DATA = {
       </div>
     `;
     document.getElementById('btn-rrp').addEventListener('click', () => setMode('rrp'));
-    document.getElementById('btn-ws').addEventListener('click', () => setMode('ws'));
+    document.getElementById('btn-ws').addEventListener('click', () => {
+      // Reseller / channel partner accounts use the dedicated Reseller Quote Builder
+      // rather than the built-in wholesale pricing mode.
+      window.location.href = 'reseller-quote-builder.html';
+    });
   }
 
   function setMode(m){
